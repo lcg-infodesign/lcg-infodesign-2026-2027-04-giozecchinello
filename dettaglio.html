@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carestie nel mondo: dettaglio</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="libraries/p5.min.js"></script>
+  </head>
+  <body data-pagina="dettaglio">
+    <!-- Pulsanti di navigazione -->
+    <nav class="nav">
+      <a id="link-indietro" href="index.html">← Insieme</a>
+      <a id="link-prec" href="#">← Precedente</a>
+      <a id="link-succ" href="#">Successivo →</a>
+    </nav>
+
+    <!-- Pannello di testo: i valori li riempie il JavaScript, la legenda è fissa -->
+    <aside class="pannello">
+      <p class="kicker">Riga <span id="d-riga"></span> di <span id="d-totale"></span> · <span id="d-posto"></span>° per mortalità</p>
+      <h1 id="d-paese"></h1>
+      <p class="sottotitolo"><span id="d-periodo"></span> · <span id="d-continente"></span></p>
+
+      <h2>Valori</h2>
+      <dl>
+        <dt>Mortalità stimata</dt><dd id="d-morti"></dd>
+        <dt>Intervallo</dt><dd id="d-intervallo"></dd>
+        <dt>Anno di inizio</dt><dd id="d-inizio"></dd>
+        <dt>Durata</dt><dd id="d-durata"></dd>
+        <dt>Fonte</dt><dd id="d-fonte"></dd>
+      </dl>
+
+      <h2>Come si legge il glifo</h2>
+      <dl class="codifica">
+        <dt>Disco e colore</dt><dd>mortalità stimata, stessa scala per tutti</dd>
+        <dt>Anelli sottili</dt><dd>minimo e massimo della stima</dd>
+        <dt>Traccia 1846–2011</dt><dd>il tempo, uguale per tutti</dd>
+        <dt>Arco arancio</dt><dd>inizio come angolo, durata come lunghezza</dd>
+      </dl>
+    </aside>
+    <script>
+      setTimeout(function () {
+        if (!document.querySelector("canvas")) {
+          document.getElementById("avviso").style.display = "flex";
+        }
+      }, 4000);
+    </script>
+    <script src="sketch.js"></script>
+  </body>
+</html>
